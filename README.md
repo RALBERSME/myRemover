@@ -2,8 +2,6 @@
 
 Eine browserbasierte Retusche-Anwendung zum spurlosen Entfernen unerwünschter Bildelemente. Die gesamte Bildverarbeitung läuft kostenlos und offline im Browser.
 
-🌐 **Live-Demo:** [ralbersme.github.io/myRemover](https://github.io)
-
 ## Funktionen
 
 - **Automatischer Pinsel:** Markierte Objekte auf ruhigen Flächen (Himmel, Haut, Wände) per Pixel-Berechnung auffüllen.
