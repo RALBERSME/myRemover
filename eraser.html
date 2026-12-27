@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Studio – MagicEraser Pro</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand">MagicEraser Pro</a>
+        <div class="nav-links">
+          <a href="index.html">Start & Technik</a>
+          <a href="eraser.html" class="active">Studio</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="controls-panel">
+        <div class="control-row">
+          <label for="imageUpload" class="btn primary">Foto öffnen</label>
+          <input type="file" id="imageUpload" accept="image/*" hidden />
+
+          <div class="tool-group" role="group" aria-label="Werkzeuge">
+            <button
+              id="toolBrushBtn"
+              class="btn tool active"
+              disabled
+              title="Objekt rot markieren"
+            >
+              Magischer Pinsel
+            </button>
+            <button
+              id="toolEraserBtn"
+              class="btn tool"
+              disabled
+              title="Rote Markierung wegradieren"
+            >
+              Masken-Radierer
+            </button>
+            <button
+              id="toolCloneBtn"
+              class="btn tool"
+              disabled
+              title="Alt+Klick setzt Quelle, dann malen"
+            >
+              Kopierstempel
+            </button>
+          </div>
+
+          <button id="setCloneSourceBtn" class="btn outline small" hidden>
+            Quelle setzen
+          </button>
+
+          <button
+            id="eraseBtn"
+            class="btn accent"
+            disabled
+            title="Shortcut: Enter"
+          >
+            Objekt entfernen
+          </button>
+        </div>
+
+        <div class="control-row sliders-row">
+          <div class="slider-group">
+            <label for="brushSlider"
+              >Pinsel: <span id="brushValue">25</span>px</label
+            >
+            <input
+              type="range"
+              id="brushSlider"
+              min="4"
+              max="100"
+              value="25"
+              disabled
+            />
+          </div>
+
+          <div class="slider-group">
+            <label for="smoothSlider"
+              >Glättung: <span id="smoothValue">14</span></label
+            >
+            <input
+              type="range"
+              id="smoothSlider"
+              min="2"
+              max="35"
+              value="14"
+              disabled
+            />
+          </div>
+
+          <div class="slider-group">
+            <label for="zoomSlider"
+              >Zoom: <span id="zoomValue">100</span>%</label
+            >
+            <input
+              type="range"
+              id="zoomSlider"
+              min="100"
+              max="400"
+              step="25"
+              value="100"
+              disabled
+            />
+          </div>
+        </div>
+
+        <div class="control-row bottom-row">
+          <button id="rotateBtn" class="btn outline small" disabled>
+            90° Drehen
+          </button>
+
+          <div class="crop-group">
+            <select id="cropSelect" disabled>
+              <option value="none">Zuschnitt wählen...</option>
+              <option value="1:1">1:1 (Quadrat)</option>
+              <option value="4:3">4:3 (Standard)</option>
+              <option value="16:9">16:9 (Breitbild)</option>
+            </select>
+            <button id="applyCropBtn" class="btn outline small" disabled>
+              Zuschneiden
+            </button>
+          </div>
+
+          <button
+            id="undoBtn"
+            class="btn outline small"
+            disabled
+            title="Shortcut: Strg+Z"
+          >
+            Rückgängig
+          </button>
+          <button id="clearMaskBtn" class="btn outline small" disabled>
+            Markierung löschen
+          </button>
+          <button id="compareHoldBtn" class="btn outline small" disabled>
+            Original halten
+          </button>
+
+          <div class="export-group">
+            <select id="formatSelect" disabled>
+              <option value="png">PNG</option>
+              <option value="jpeg">JPG (90%)</option>
+            </select>
+            <button id="downloadBtn" class="btn secondary small" disabled>
+              Speichern
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-viewport drop-zone" id="dropZone">
+        <div class="canvas-stack" id="canvasStack" hidden>
+          <canvas id="imageCanvas"></canvas>
+          <canvas id="maskCanvas"></canvas>
+          <div id="cloneSourceMarker" class="clone-marker" hidden>+</div>
+        </div>
+
+        <div class="placeholder" id="placeholder">
+          <strong>Bild hierher ziehen</strong>
+          <span>oder oben auf „Foto öffnen“ klicken</span>
+        </div>
+      </div>
+
+      <div id="brushCursor" class="brush-cursor" hidden></div>
+
+      <div class="status-bar">
+        <span id="statusText">Bereit. Lade ein Bild hoch, um zu starten.</span>
+        <span class="shortcuts-hint"
+          >Shortcuts: <strong>Enter</strong> = Entfernen |
+          <strong>Strg+Z</strong> = Rückgängig | <strong>Alt+Klick</strong> =
+          Kopierquelle</span
+        >
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
